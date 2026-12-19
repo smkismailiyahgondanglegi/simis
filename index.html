@@ -153,6 +153,8 @@
       .item .meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
       .item .body { font-size: 14.5px; margin-top: 6px; white-space: pre-wrap; word-break: break-word; }
       .item .acts { margin-top: 10px; display: flex; gap: 8px; }
+      .pengumuman-links { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+      .pengumuman-links a { word-break: break-word; text-align: center; }
       .empty { border: 1.5px dashed var(--teal-line); border-radius: 12px; padding: 16px; text-align: center; color: var(--muted); font-size: 14.5px; margin-top: 10px; background: #fbfdfe; }
 
       .badge { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 10px; }
@@ -731,6 +733,20 @@
       /* Pengumuman bawaan — tampil di Informasi SIMSI untuk semua pengunjung */
       var PENGUMUMAN_BAWAAN = [
         {
+          judul: "Link Resmi SIMSI & Ujian Online",
+          tanggal: "19 Desember 2026 · SMK ISMAILIYAH Gondanglegi",
+          isi: "Assalamu'alaikum warahmatullahi wabarakatuh.\n" +
+            "Bapak/Ibu Guru dan siswa SMK ISMAILIYAH, link resmi sekolah sekarang jadi satu akun sekolah.\n\n" +
+            "SIMSI:\nhttps://smkismailiyahgondanglegi.github.io/simis/\n\n" +
+            "Ujian Online (alamat baru akun sekolah):\nhttps://smkismailiyahgondanglegi.github.io/ujian-smkismaili/\n\n" +
+            "Siswa masuk memakai NIS sebagai username, password sesuai kartu peserta.\n\n" +
+            "Jangan pakai alamat lama arh18091991-cell lagi ya. Terima kasih.",
+          links: [
+            { label: "Buka SIMSI", url: "https://smkismailiyahgondanglegi.github.io/simis/" },
+            { label: "Buka Ujian Online", url: "https://smkismailiyahgondanglegi.github.io/ujian-smkismaili/" }
+          ]
+        },
+        {
           judul: "Jadwal Penilaian Sumatif Akhir Semester I Tapel 2026/2027",
           tanggal: "SMK ISMAILIYAH · Gondanglegi, 10 Desember 2026",
           isi: "JADWAL PENILAIAN SUMATIF AKHIR SEMESTER I TAPEL 2026/2027\n" +
@@ -780,6 +796,9 @@
           return '<div class="item"><div class="t">' + esc(p.judul) + '</div>' +
             '<div class="meta">' + esc(p.tanggal || "") + '</div>' +
             '<div class="body">' + esc(p.isi) + "</div>" +
+            (p.links && p.links.length ? '<div class="pengumuman-links">' + p.links.map(function (l) {
+              return '<a class="btn outline small" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>";
+            }).join("") + "</div>" : "") +
             (editable && p.id ? delBtn("pengumuman", p.id) : "") + "</div>";
         }).join("");
       }
