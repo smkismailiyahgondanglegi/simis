@@ -1,6 +1,6 @@
 {
-  "name": "SIMIS - SMK ISMAILIYAH",
-  "short_name": "SIMIS",
+  "name": "SIMSI - SMK ISMAILIYAH",
+  "short_name": "SIMSI",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
